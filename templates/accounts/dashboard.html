@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% block title %}Dashboard{% endblock %}
+{% block content %}
+<h1 class="mb-4">Dashboard</h1>
+<div class="row g-3 mb-4">
+<div class="col-md-3"><div class="card p-3"><div class="text-muted">Students</div><div class="display-6 fw-bold">{{ student_count }}</div></div></div><div class="col-md-3"><div class="card p-3"><div class="text-muted">All Cases</div><div class="display-6 fw-bold">{{ case_count }}</div></div></div><div class="col-md-3"><div class="card p-3"><div class="text-muted">Open Cases</div><div class="display-6 fw-bold">{{ open_cases }}</div></div></div><div class="col-md-3"><div class="card p-3"><div class="text-muted">Resolved Cases</div><div class="display-6 fw-bold">{{ resolved_cases }}</div></div></div>
+</div>
+<div class="card p-3"><div class="d-flex justify-content-between"><h5>Recent Cases</h5><a href="{% url 'case_create' %}" class="btn btn-dark btn-sm">Register Case</a></div><div class="table-responsive"><table class="table mt-3"><thead><tr><th>Case</th><th>Student</th><th>Offence</th><th>Status</th></tr></thead><tbody>{% for case in recent_cases %}<tr><td><a href="{% url 'case_detail' case.pk %}">{{ case.case_id }}</a></td><td>{{ case.student.full_name }}</td><td>{{ case.offence.title }}</td><td>{{ case.get_status_display }}</td></tr>{% empty %}<tr><td colspan="4">No cases recorded.</td></tr>{% endfor %}</tbody></table></div></div>
+{% endblock %}

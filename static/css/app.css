@@ -1,0 +1,4 @@
+body { min-height: 100vh; }
+.card { border: 0; box-shadow: 0 2px 12px rgba(0,0,0,.06); }
+.table th { white-space: nowrap; }
+.badge-status { min-width: 120px; }
